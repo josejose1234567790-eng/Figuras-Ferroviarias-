@@ -1066,7 +1066,7 @@ function frame() {
   let wMax = 0;
   for (const x of axX) if (Math.abs(x) < DATA.XL) wMax = Math.max(wMax, W(x === 0 ? 0.01 : x) / E);
   const wJ = Math.max(W(-0.01), W(0.01)) / E;
-  const f = (m) => (m * 1000).toFixed(2).replace(".", ",");
+  const f = (m) => (Math.abs(m) < 5e-6 ? 0 : m * 1000).toFixed(2).replace(".", ",");
   const ts = st.ts === 1 ? "1x" : `1/${Math.round(1 / st.ts)}`;
   readout.textContent = `×${st.ex} · ${st.kmh} km/h · ${ts} · bajo rueda ${f(wMax)} mm · junta ${f(wJ)} mm`;
 }
