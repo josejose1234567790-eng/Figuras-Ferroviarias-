@@ -5,8 +5,15 @@ const MODEL = makeModel();
 const stage = document.querySelector(".jd-stage");
 const readout = document.querySelector("[data-readout]");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-if (matchMedia("(prefers-color-scheme: dark)").matches && !new URLSearchParams(location.search).has("claro")) document.body.dataset.theme = "dark";
-if (new URLSearchParams(location.search).has("oscuro")) document.body.dataset.theme = "dark";
+// tema: el de la página anfitriona (data-theme en la raíz) o, si no hay, el del sistema
+function applyTheme() {
+  const root = document.documentElement.dataset.theme;
+  const dark = root ? root === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.body.dataset.theme = dark ? "dark" : "light";
+}
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 
 const st = { ts: 1, ex: 80, kmh: 40, play: true, view: "iso", s: 18.237 - 7.5, t: 0 }; // empieza con un par de bogíes entrando
 const smooth = (a, b, x) => {

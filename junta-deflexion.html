@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deflexión en junta</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deflexión en junta</title><meta name="claude:search" content="Figura técnica animada de un tramo de vía con una junta de riel con planchuela: balasto en piedras sueltas, durmientes de concreto y un par de bogíes de carros-tanque que pasan. El riel se hunde bajo cada rueda con la deflexión exagerada y la junta da un golpe visible. Tiene cámara lenta, control de exageración y una vista lateral a ras de vía; se parece a un modelo de banco de pruebas o a un dibujo isométrico de taller."><meta name="claude:viewport-fit-sides" content="cover"><style>
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
   --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
@@ -923,8 +923,15 @@ const MODEL = makeModel();
 const stage = document.querySelector(".jd-stage");
 const readout = document.querySelector("[data-readout]");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-if (matchMedia("(prefers-color-scheme: dark)").matches && !new URLSearchParams(location.search).has("claro")) document.body.dataset.theme = "dark";
-if (new URLSearchParams(location.search).has("oscuro")) document.body.dataset.theme = "dark";
+// tema: el de la página anfitriona (data-theme en la raíz) o, si no hay, el del sistema
+function applyTheme() {
+  const root = document.documentElement.dataset.theme;
+  const dark = root ? root === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.body.dataset.theme = dark ? "dark" : "light";
+}
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 
 const st = { ts: 1, ex: 80, kmh: 40, play: true, view: "iso", s: 18.237 - 7.5, t: 0 }; // empieza con un par de bogíes entrando
 const smooth = (a, b, x) => {

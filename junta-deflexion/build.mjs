@@ -433,5 +433,10 @@ const page =
 
 const theme = process.argv.includes("--dark") ? "dark" : "light";
 const out = join(HERE, "..", "junta-deflexion.html");
-writeFileSync(out, k.pageHtml({ title: "Deflexión en junta", theme, body: page, script: kitScript() + modelSrc + live, width: 1100 }));
+const SEARCH = "Figura técnica animada de un tramo de vía con una junta de riel con planchuela: balasto en piedras sueltas, durmientes de concreto y un par de bogíes de carros-tanque que pasan. El riel se hunde bajo cada rueda con la deflexión exagerada y la junta da un golpe visible. Tiene cámara lenta, control de exageración y una vista lateral a ras de vía; se parece a un modelo de banco de pruebas o a un dibujo isométrico de taller.";
+const html = k
+  .pageHtml({ title: "Deflexión en junta", theme, body: page, script: kitScript() + modelSrc + live, width: 1100 })
+  .replace('<html lang="en">', '<html lang="es">')
+  .replace("</title>", `</title><meta name="claude:search" content="${SEARCH}"><meta name="claude:viewport-fit-sides" content="cover">`);
+writeFileSync(out, html);
 console.log("escrito", out, `w0=${w0.toFixed(3)} mm  k=${(M.k / 1e6).toFixed(1)} MPa  piedras vivas iso=${views[0][1].stones.length}`);
